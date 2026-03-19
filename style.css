@@ -1,0 +1,144 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0f0f1a;
+  color: #e0e0e0;
+  font-family: Georgia, serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+}
+
+.container {
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+}
+
+h1 {
+  font-size: 2.4rem;
+  color: #e94560;
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+}
+
+.dice-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+#d20 {
+  width: 200px;
+  height: 220px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+  filter: drop-shadow(0 0 12px rgba(233, 69, 96, 0.4));
+}
+
+#d20:hover {
+  filter: drop-shadow(0 0 20px rgba(233, 69, 96, 0.7));
+}
+
+#d20.rolling {
+  animation: spin 0.6s ease-out;
+}
+
+@keyframes spin {
+  0%   { transform: rotate(0deg) scale(1); }
+  25%  { transform: rotate(180deg) scale(1.1); }
+  75%  { transform: rotate(300deg) scale(0.95); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.result-label {
+  font-size: 1.2rem;
+  min-height: 2rem;
+  margin-bottom: 1.5rem;
+  color: #aaa;
+  transition: color 0.3s;
+}
+
+.result-label.nat20 {
+  color: #f9c74f;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(249, 199, 79, 0.6);
+}
+
+.result-label.nat1 {
+  color: #e94560;
+}
+
+#roll-btn {
+  background: #e94560;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 2.5rem;
+  font-size: 1.2rem;
+  font-family: Georgia, serif;
+  letter-spacing: 0.08em;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 12px rgba(233, 69, 96, 0.4);
+  margin-bottom: 2.5rem;
+}
+
+#roll-btn:hover {
+  background: #c73652;
+  box-shadow: 0 0 20px rgba(233, 69, 96, 0.7);
+}
+
+#roll-btn:active {
+  transform: scale(0.97);
+}
+
+.history-section h2 {
+  font-size: 1.1rem;
+  color: #888;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+#history-list {
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #e94560 #1a1a2e;
+}
+
+#history-list li {
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid #1e1e32;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ccc;
+}
+
+#history-list li:nth-child(odd) {
+  background: #12121f;
+}
+
+#history-list li .roll-num {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+#history-list li.nat20 .roll-num {
+  color: #f9c74f;
+}
+
+#history-list li.nat1 .roll-num {
+  color: #e94560;
+}
